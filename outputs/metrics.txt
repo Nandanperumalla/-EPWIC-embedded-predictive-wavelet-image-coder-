@@ -1,0 +1,44 @@
+EPWIC Final Implementation Metrics
+==================================
+
+Original image size estimate:
+524288 bits
+
+Raw bitplane stream size:
+655360 bits
+
+Estimated entropy-coded size:
+401629.20 bits
+
+Estimated compression ratio:
+1.31:1
+
+Progressive reconstruction results:
+1 bitplanes: MSE = 5143.1009, PSNR = 11.0186 dB
+2 bitplanes: MSE = 2089.6302, PSNR = 14.9301 dB
+4 bitplanes: MSE = 420.1887, PSNR = 21.8964 dB
+Full bitplanes: MSE = 0.1166, PSNR = 57.4647 dB
+
+Probability model per bitplane:
+Bitplane 9: P(0)=0.980469, P(1)=0.019531, zeros=64256, ones=1280
+Bitplane 8: P(0)=0.974854, P(1)=0.025146, zeros=63888, ones=1648
+Bitplane 7: P(0)=0.963150, P(1)=0.036850, zeros=63121, ones=2415
+Bitplane 6: P(0)=0.927002, P(1)=0.072998, zeros=60752, ones=4784
+Bitplane 5: P(0)=0.858337, P(1)=0.141663, zeros=56252, ones=9284
+Bitplane 4: P(0)=0.769104, P(1)=0.230896, zeros=50404, ones=15132
+Bitplane 3: P(0)=0.692947, P(1)=0.307053, zeros=45413, ones=20123
+Bitplane 2: P(0)=0.607407, P(1)=0.392593, zeros=39807, ones=25729
+Bitplane 1: P(0)=0.539871, P(1)=0.460129, zeros=35381, ones=30155
+Bitplane 0: P(0)=0.538498, P(1)=0.461502, zeros=35291, ones=30245
+
+Arithmetic coding demonstration:
+Bitplane 9: code=0.000031821268, interval_width=9.969645551819e-16, sample_bits=1024
+Bitplane 8: code=0.001058493671, interval_width=4.258746133523e-16, sample_bits=1024
+Bitplane 7: code=0.437620386498, interval_width=1.665334536938e-16, sample_bits=1024
+Bitplane 6: code=0.891042777293, interval_width=6.661338147751e-16, sample_bits=1024
+Bitplane 5: code=0.975397007343, interval_width=5.551115123126e-16, sample_bits=1024
+Bitplane 4: code=0.768578333087, interval_width=8.881784197001e-16, sample_bits=1024
+Bitplane 3: code=0.830339542397, interval_width=3.330669073875e-16, sample_bits=1024
+Bitplane 2: code=0.269790041672, interval_width=9.436895709314e-16, sample_bits=1024
+Bitplane 1: code=0.116800073749, interval_width=8.743006318923e-16, sample_bits=1024
+Bitplane 0: code=0.275322513295, interval_width=6.661338147751e-16, sample_bits=1024

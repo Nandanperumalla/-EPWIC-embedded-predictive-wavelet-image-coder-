@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPWIC Image Compressor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <h1>EPWIC Image Compressor</h1>
+            <p>Wavelet-based progressive image compression with a stunning aesthetic.</p>
+        </header>
+
+        <!-- Upload Section -->
+        <section id="upload-section" class="glass-panel">
+            <div id="drop-zone" class="drop-zone">
+                <div class="upload-icon">📁</div>
+                <p>Drag & Drop your image here or <span>browse</span></p>
+                <input type="file" id="file-input" accept="image/*" hidden>
+            </div>
+            <div id="preview-container" class="hidden">
+                <img id="image-preview" src="" alt="Preview">
+                <br>
+                <button id="compress-btn" class="primary-btn">Compress Image</button>
+            </div>
+        </section>
+
+        <!-- Processing Section -->
+        <section id="processing-section" class="glass-panel hidden">
+            <div class="processing-content">
+                <div class="loader"></div>
+                <p>Performing Wavelet Decomposition and Arithmetic Coding...</p>
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="glass-panel hidden">
+            <h2>Compression Results</h2>
+            
+            <div class="results-grid">
+                <div class="result-card">
+                    <h3>Before / After Comparison</h3>
+                    <p class="subtitle">Drag the slider to compare the Original with the Full Reconstruction</p>
+                    
+                    <div class="before-after-container mt-1">
+                        <img id="ba-before" class="ba-before" src="" alt="Before">
+                        <div id="ba-after-wrapper" class="ba-after-wrapper">
+                            <img id="ba-after" class="ba-after" src="" alt="After">
+                        </div>
+                        <div id="ba-slider-line" class="ba-slider-line"></div>
+                        <div id="ba-slider-button" class="ba-slider-button">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </div>
+                        <input type="range" min="0" max="100" value="50" id="ba-slider" class="ba-slider">
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <h3>Wavelet Subbands</h3>
+                    <p class="subtitle">Level 1 & Level 2 Decompositions</p>
+                    <img id="res-subbands" class="mt-1" src="" alt="Subbands">
+                </div>
+            </div>
+
+            <h3 class="mt-2">Progressive Reconstructions (Image Grid)</h3>
+            <div class="reconstructions-grid" id="reconstructions-container">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Metrics Section -->
+        <section id="metrics-section" class="glass-panel hidden">
+            <h2>Compression Metrics</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h4>Compression Ratio</h4>
+                    <p id="metric-ratio">0:1</p>
+                </div>
+                <div class="metric-card">
+                    <h4>Original Size</h4>
+                    <p id="metric-original">0 KB</p>
+                </div>
+                <div class="metric-card">
+                    <h4>Entropy Coded Size</h4>
+                    <p id="metric-entropy">0 KB</p>
+                </div>
+            </div>
+            <div id="reconstruction-metrics" class="reconstruction-metrics mt-2">
+                <!-- Dynamically populated PSNR/MSE -->
+            </div>
+        </section>
+
+        <!-- Download Section -->
+        <section id="download-section" class="glass-panel hidden">
+            <div class="download-buttons">
+                <a id="download-progressive" href="" download class="primary-btn">Download Final Image</a>
+                <a id="download-metrics" href="/outputs/metrics.txt" download class="secondary-btn">Download Metrics File</a>
+            </div>
+        </section>
+    </div>
+
+    <script src="/static/script.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+numpy
+opencv-python
+pywavelets
+matplotlib
+fastapi
+uvicorn
+python-multipart
